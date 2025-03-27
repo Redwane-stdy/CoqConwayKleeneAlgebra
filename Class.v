@@ -1,3 +1,6 @@
+(* La définition suis exactement la definition présente dans la 
+page wikipedia semiring *)
+
 Class Mult_Monoid (A : Type) (dot : A -> A -> A) (one : A) := {
   mult_assoc : forall x y z : A, dot x (dot y z) = dot (dot x y) z;
   one_left : forall x : A, dot one x = x;
@@ -18,8 +21,6 @@ Class SemiRing (A : Type)
                (plus : A -> A -> A) (zero : A)
                (multmonoid : Mult_Monoid A mult one) 
                (plusmonoid : Plus_Monoid A plus zero) := {
-  
-
 
   left_distrib : forall x y z : A, mult x (plus y z) = plus (mult x y) (mult x z);
   right_distrib : forall x y z : A, mult (plus x y) z = plus (mult x z) (mult y z);
@@ -27,6 +28,34 @@ Class SemiRing (A : Type)
   zero_mul : forall x : A, mult zero x = zero;
   mul_zero : forall x : A, mult x zero = zero
 }.
+
+(* Remarque, on devrait pouvoir utiliser la syntaxe : subclass '(class) pour recuperer
+tout les champs au lieu de les repasser en parametre a chaque fois,
+mais j'ai du mal avec la syntaxe donc je garde ca pour l'instant. *)
+
+Class StarSemiRing 
+  (A : Type) 
+  (mult : A -> A -> A) (one : A) 
+  (plus : A -> A -> A) (zero : A) 
+  (star : A -> A)
+  (multmonoid : Mult_Monoid A mult one)
+  (plusmonoid : Plus_Monoid A plus zero)
+  (semiring : SemiRing A mult one plus zero multmonoid plusmonoid) := {
+  
+  (* Star Unrolling *)
+  star_unroll : forall x : A, plus one (mult x (star x)) = star x;
+  
+  (* Star Absorption *)
+  star_absorb : forall x : A, mult (star x) x = mult x (star x)
+}.
+
+
+
+
+
+
+
+
 
 
 
