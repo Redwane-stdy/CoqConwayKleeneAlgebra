@@ -50,61 +50,6 @@ Class StarSemiRing
 }.
 
 
-Require Import Bool.
-
-
-Fixpoint bool_star (x : bool) : bool :=
-  match x with
-  | false => true
-  | true => true   
-  end.
-
-Instance BoolMultMonoid : Mult_Monoid bool andb true.
-Proof.
- split.
-  - intros x y z. apply Bool.andb_assoc.
-  - intros x. apply Bool.andb_true_l.
-  - intros x. apply Bool.andb_true_r.
-Qed.
-
-Instance BoolPlusMonoid : Plus_Monoid bool orb false.
-Proof.
-  split.
-  - intros x y. apply Bool.orb_comm.
-  - intros x y z. apply Bool.orb_assoc.
-  - intros x. apply Bool.orb_false_l.
-  - intros x. apply Bool.orb_false_r.
-Qed.
-
-Lemma andb_orb_distribute_l : forall x y z : bool,
-  andb x (orb y z) = orb (andb x y) (andb x z).
-Proof.
-  intros x y z.
-  destruct x, y, z; simpl; try reflexivity.
-Qed.
-
-Lemma andb_orb_distribute_r : forall x y z : bool,
-  andb (orb x y) z = orb (andb x z) (andb y z).
-Proof.
-  intros x y z.
-  destruct x, y, z; simpl; try reflexivity.
-Qed.
-
-Instance BoolSemiRing : SemiRing bool andb true orb false BoolMultMonoid BoolPlusMonoid.
-Proof.
-  split.
-  - intros x y z. apply andb_orb_distribute_l.
-  - intros x y z. apply andb_orb_distribute_r.
-  - intros x. apply Bool.andb_false_l.
-  - intros x. apply Bool.andb_false_r.
-Qed.
-
-Instance BoolStarSemiRing : StarSemiRing bool andb true orb false bool_star BoolMultMonoid BoolPlusMonoid BoolSemiRing.
-Proof.
-  split.
-  - intros x. simpl. destruct x. reflexivity. reflexivity.  (* Proof of star_unroll *)
-  - intros x. simpl. destruct x. reflexivity. reflexivity.  (* Proof of star_absorb *)
-Qed.
 
 
 

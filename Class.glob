@@ -1,0 +1,242 @@
+DIGEST 9b5aee11a4eb0f6f86c7ad8e111e7b34
+FClass
+rec 101:111 <> Mult_Monoid
+proj 161:170 <> mult_assoc
+proj 229:236 <> one_left
+proj 271:279 <> one_right
+binder 114:114 <> A:1
+R132:135 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R131:131 Class <> A:1 var
+R137:140 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R136:136 Class <> A:1 var
+R141:141 Class <> A:1 var
+binder 125:127 <> dot:2
+R151:151 Class <> A:1 var
+binder 145:147 <> one:3
+R189:189 Class <> A:1 var
+binder 181:181 <> x:5
+binder 183:183 <> y:6
+binder 185:185 <> z:7
+R207:209 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R192:194 Class <> dot:2 var
+R199:201 Class <> dot:2 var
+R205:205 Class <> z:7 var
+R203:203 Class <> y:6 var
+R196:196 Class <> x:5 var
+R210:212 Class <> dot:2 var
+R224:224 Class <> z:7 var
+R215:217 Class <> dot:2 var
+R221:221 Class <> y:6 var
+R219:219 Class <> x:5 var
+R251:251 Class <> A:1 var
+binder 247:247 <> x:9
+R263:265 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R254:256 Class <> dot:2 var
+R262:262 Class <> x:9 var
+R258:260 Class <> one:3 var
+R266:266 Class <> x:9 var
+R294:294 Class <> A:1 var
+binder 290:290 <> x:11
+R306:308 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R297:299 Class <> dot:2 var
+R303:305 Class <> one:3 var
+R301:301 Class <> x:11 var
+R309:309 Class <> x:11 var
+rec 321:331 <> Plus_Monoid
+proj 382:390 <> plus_comm
+proj 431:440 <> plus_assoc
+proj 499:507 <> zero_left
+proj 543:552 <> zero_right
+binder 334:334 <> A:13
+R352:355 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R351:351 Class <> A:13 var
+R357:360 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R356:356 Class <> A:13 var
+R361:361 Class <> A:13 var
+binder 345:347 <> dot:14
+R372:372 Class <> A:13 var
+binder 365:368 <> zero:15
+R407:407 Class <> A:13 var
+binder 401:401 <> x:17
+binder 403:403 <> y:18
+R417:419 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R410:412 Class <> dot:14 var
+R416:416 Class <> y:18 var
+R414:414 Class <> x:17 var
+R420:422 Class <> dot:14 var
+R426:426 Class <> x:17 var
+R424:424 Class <> y:18 var
+R459:459 Class <> A:13 var
+binder 451:451 <> x:20
+binder 453:453 <> y:21
+binder 455:455 <> z:22
+R477:479 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R462:464 Class <> dot:14 var
+R469:471 Class <> dot:14 var
+R475:475 Class <> z:22 var
+R473:473 Class <> y:21 var
+R466:466 Class <> x:20 var
+R480:482 Class <> dot:14 var
+R494:494 Class <> z:22 var
+R485:487 Class <> dot:14 var
+R491:491 Class <> y:21 var
+R489:489 Class <> x:20 var
+R522:522 Class <> A:13 var
+binder 518:518 <> x:24
+R535:537 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R525:527 Class <> dot:14 var
+R534:534 Class <> x:24 var
+R529:532 Class <> zero:15 var
+R538:538 Class <> x:24 var
+R567:567 Class <> A:13 var
+binder 563:563 <> x:26
+R580:582 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R570:572 Class <> dot:14 var
+R576:579 Class <> zero:15 var
+R574:574 Class <> x:26 var
+R583:583 Class <> x:26 var
+rec 597:604 <> SemiRing
+proj 827:838 <> left_distrib
+proj 910:922 <> right_distrib
+proj 997:1004 <> zero_mul
+proj 1044:1051 <> mul_zero
+binder 607:607 <> A:28
+R641:644 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R640:640 Class <> A:28 var
+R646:649 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R645:645 Class <> A:28 var
+R650:650 Class <> A:28 var
+binder 633:636 <> mult:29
+R660:660 Class <> A:28 var
+binder 654:656 <> one:30
+R688:691 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R687:687 Class <> A:28 var
+R693:696 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R692:692 Class <> A:28 var
+R697:697 Class <> A:28 var
+binder 680:683 <> plus:31
+R708:708 Class <> A:28 var
+binder 701:704 <> zero:32
+R740:750 Class <> Mult_Monoid class
+R752:752 Class <> A:28 var
+R754:757 Class <> mult:29 var
+R759:761 Class <> one:30 var
+binder 727:736 <> multmonoid:33
+R794:804 Class <> Plus_Monoid class
+R806:806 Class <> A:28 var
+R808:811 Class <> plus:31 var
+R813:816 Class <> zero:32 var
+binder 781:790 <> plusmonoid:34
+R857:857 Class <> A:28 var
+binder 849:849 <> x:36
+binder 851:851 <> y:37
+binder 853:853 <> z:38
+R877:879 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R860:863 Class <> mult:29 var
+R868:871 Class <> plus:31 var
+R875:875 Class <> z:38 var
+R873:873 Class <> y:37 var
+R865:865 Class <> x:36 var
+R880:883 Class <> plus:31 var
+R897:900 Class <> mult:29 var
+R904:904 Class <> z:38 var
+R902:902 Class <> x:36 var
+R886:889 Class <> mult:29 var
+R893:893 Class <> y:37 var
+R891:891 Class <> x:36 var
+R941:941 Class <> A:28 var
+binder 933:933 <> x:40
+binder 935:935 <> y:41
+binder 937:937 <> z:42
+R961:963 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R944:947 Class <> mult:29 var
+R960:960 Class <> z:42 var
+R950:953 Class <> plus:31 var
+R957:957 Class <> y:41 var
+R955:955 Class <> x:40 var
+R964:967 Class <> plus:31 var
+R981:984 Class <> mult:29 var
+R988:988 Class <> z:42 var
+R986:986 Class <> y:41 var
+R970:973 Class <> mult:29 var
+R977:977 Class <> z:42 var
+R975:975 Class <> x:40 var
+R1019:1019 Class <> A:28 var
+binder 1015:1015 <> x:44
+R1033:1035 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1022:1025 Class <> mult:29 var
+R1032:1032 Class <> x:44 var
+R1027:1030 Class <> zero:32 var
+R1036:1039 Class <> zero:32 var
+R1066:1066 Class <> A:28 var
+binder 1062:1062 <> x:46
+R1080:1082 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1069:1072 Class <> mult:29 var
+R1076:1079 Class <> zero:32 var
+R1074:1074 Class <> x:46 var
+R1083:1086 Class <> zero:32 var
+rec 1323:1334 <> StarSemiRing
+proj 1619:1629 <> star_unroll
+proj 1713:1723 <> star_absorb
+binder 1340:1340 <> A:48
+R1362:1365 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R1361:1361 Class <> A:48 var
+R1367:1370 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R1366:1366 Class <> A:48 var
+R1371:1371 Class <> A:48 var
+binder 1354:1357 <> mult:49
+R1381:1381 Class <> A:48 var
+binder 1375:1377 <> one:50
+R1396:1399 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R1395:1395 Class <> A:48 var
+R1401:1404 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R1400:1400 Class <> A:48 var
+R1405:1405 Class <> A:48 var
+binder 1388:1391 <> plus:51
+R1416:1416 Class <> A:48 var
+binder 1409:1412 <> zero:52
+R1431:1434 Coq.Init.Logic <> ::type_scope:x_'->'_x not
+R1430:1430 Class <> A:48 var
+R1435:1435 Class <> A:48 var
+binder 1423:1426 <> star:53
+R1454:1464 Class <> Mult_Monoid class
+R1466:1466 Class <> A:48 var
+R1468:1471 Class <> mult:49 var
+R1473:1475 Class <> one:50 var
+binder 1441:1450 <> multmonoid:54
+R1494:1504 Class <> Plus_Monoid class
+R1506:1506 Class <> A:48 var
+R1508:1511 Class <> plus:51 var
+R1513:1516 Class <> zero:52 var
+binder 1481:1490 <> plusmonoid:55
+R1533:1540 Class <> SemiRing class
+R1542:1542 Class <> A:48 var
+R1544:1547 Class <> mult:49 var
+R1549:1551 Class <> one:50 var
+R1553:1556 Class <> plus:51 var
+R1558:1561 Class <> zero:52 var
+R1563:1572 Class <> multmonoid:54 var
+R1574:1583 Class <> plusmonoid:55 var
+binder 1522:1529 <> semiring:56
+R1644:1644 Class <> A:48 var
+binder 1640:1640 <> x:58
+R1673:1675 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1647:1650 Class <> plus:51 var
+R1657:1660 Class <> mult:49 var
+R1665:1668 Class <> star:53 var
+R1670:1670 Class <> x:58 var
+R1662:1662 Class <> x:58 var
+R1652:1654 Class <> one:50 var
+R1676:1679 Class <> star:53 var
+R1681:1681 Class <> x:58 var
+R1738:1738 Class <> A:48 var
+binder 1734:1734 <> x:60
+R1756:1758 Coq.Init.Logic <> ::type_scope:x_'='_x not
+R1741:1744 Class <> mult:49 var
+R1755:1755 Class <> x:60 var
+R1747:1750 Class <> star:53 var
+R1752:1752 Class <> x:60 var
+R1759:1762 Class <> mult:49 var
+R1767:1770 Class <> star:53 var
+R1772:1772 Class <> x:60 var
+R1764:1764 Class <> x:60 var
