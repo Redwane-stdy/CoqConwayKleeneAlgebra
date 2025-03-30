@@ -2,6 +2,7 @@ Require Import Bool.
 Require Import Class.
 
 
+
 Fixpoint bool_star (x : bool) : bool :=
   match x with
   | false => true

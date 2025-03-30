@@ -1,0 +1,8 @@
+DIGEST 15a849967d0e65b2282933f02a0df956
+FTop.RegLangInstance
+R15:19 Top.Class <> <> lib
+inst 32:45 <> BoolMultMonoid
+R49:59 Top.Class <> Mult_Monoid class
+R61:64 Coq.Init.Datatypes <> bool ind
+R66:69 Coq.Init.Datatypes <> andb def
+R71:74 Coq.Init.Datatypes <> true constr
