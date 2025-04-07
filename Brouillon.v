@@ -80,7 +80,7 @@ Instance RegLangSemiring : Semiring := {
   mul_zero_absorb := fun A => Extensionality_Ensembles _ (concat_empty_absorb _)
 }.
 
-*)
+*)  
 
 
 (* erreur a la compil
