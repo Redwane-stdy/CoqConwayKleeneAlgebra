@@ -1,5 +1,6 @@
--R . 
+-R . projet_coq
 
 Class.v
 BoolInstance.v
 RegLangInstance.v
+Brouillon.v

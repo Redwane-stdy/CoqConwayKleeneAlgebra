@@ -61,12 +61,14 @@ Require Import Coq.Sets.Ensembles.
 (* C'est quoi la multiplication pour les langages r\u00e9guliers *)
 (* Il faut regarder comment on utilise les ensembles et les String en coq *)
 
+(* Erreurs a la compilation donc je commente
+
 Instance RegLangSemiring : Semiring := {
   K := Ensemble string;
   zero := Empty_set string;
   one := Singleton string EmptyString;
   add := Union string;
-  mul := fun L1 L2 => fun w => exists u v, L1 u /\ L2 v /\ w = u ++ v;
+  mul := fun L1 L2 => fun w => exists u v, L1 u /\ L2 v /\ w = u + v;
   
   add_assoc := fun A B C => Extensionality_Ensembles _ (Union_assoc _ _ _);
   add_comm := fun A B => Extensionality_Ensembles _ (Union_commutative _ _);
@@ -78,9 +80,15 @@ Instance RegLangSemiring : Semiring := {
   mul_zero_absorb := fun A => Extensionality_Ensembles _ (concat_empty_absorb _)
 }.
 
+*)
+
+
+(* erreur a la compil
+
 (* Define Kleene star for Regular Languages *)
 Fixpoint kleene {X} (R : Ensemble X) : Ensemble X :=
   Union X (Singleton X Singleton string EmptyString) (fun w => exists u v, R u /\ kleene R v /\ w = u ++ v).
+
 
 Instance RegLangConwaySemiring : ConwaySemiring := {
   base_semiring := RegLangSemiring;
@@ -89,3 +97,5 @@ Instance RegLangConwaySemiring : ConwaySemiring := {
   star_unfoldr := fun A => Extensionality_Ensembles _ (kleene_unfold _);
   star_fixpoint := fun A B H => Extensionality_Ensembles _ (kleene_fixpoint _ _ H)
 }.
+
+*)
