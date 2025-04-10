@@ -117,6 +117,9 @@ Class OmegaSemiRing
 
   (*omega*)
 
+  omega_fixpoint : forall a : A,
+      omega a = mult_scal a (omega a);
+
   omega_sum : forall a b : A, (* (a+b)^w = (a*b)^w + (a*b)* a^w  les * sont tous des fois mais jsp si ca doit etre des kleene star *)
       omega (plus a b) = plus_inf (omega (mult a b)) (mult_scal (mult a b) (omega a));
         
