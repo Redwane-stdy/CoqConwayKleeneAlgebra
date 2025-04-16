@@ -1,19 +1,18 @@
 (* La définition suis exactement la definition présente dans la 
 page wikipedia semiring *)
 
-Class Mult_Monoid (A : Type) (dot : A -> A -> A) (one : A) := {
-  mult_assoc : forall x y z : A, dot x (dot y z) = dot (dot x y) z;
-  one_left : forall x : A, dot one x = x;
-  one_right : forall x : A, dot x one = x
+Class Mult_Monoid (A : Type) (dot_mult : A -> A -> A) (one : A) := {
+  mult_assoc : forall x y z : A, dot_mult x (dot_mult y z) = dot_mult (dot_mult x y) z;
+  one_left : forall x : A, dot_mult one x = x;
+  one_right : forall x : A, dot_mult x one = x
 }.
 
-Class Plus_Monoid (A : Type) (dot : A -> A -> A) (zero : A) := {
-  plus_comm : forall x y : A, dot x y = dot y x;
-  plus_assoc : forall x y z : A, dot x (dot y z) = dot (dot x y) z;
-  zero_left : forall x : A, dot zero x = x;
-  zero_right : forall x : A, dot x zero = x
+Class Plus_Monoid (A : Type) (dot_plus : A -> A -> A) (zero : A) := {
+  plus_comm : forall x y : A, dot_plus x y = dot_plus y x;
+  plus_assoc : forall x y z : A, dot_plus x (dot_plus y z) = dot_plus (dot_plus x y) z;
+  zero_left : forall x : A, dot_plus zero x = x;
+  zero_right : forall x : A, dot_plus x zero = x
 }.
-
 
 
 Class SemiRing (A : Type)
@@ -50,6 +49,7 @@ Class StarSemiRing
 }.
 
 
+
 Class OmegaSemiRing
   (A : Type)
   (mult : A -> A -> A) (one : A) 
@@ -62,9 +62,7 @@ Class OmegaSemiRing
   
   (A_inf : Type)
   (plus_inf : A_inf -> A_inf -> A_inf)
-  (mult_inf : A_inf -> A_inf -> A_inf)
   (zero_inf : A_inf)
-  (one_inf : A_inf)
   (omega : A -> A_inf)
   (mult_scal : A -> A_inf -> A_inf)
   := {
@@ -82,29 +80,6 @@ Class OmegaSemiRing
   plus_inf_zero_right : forall x : A_inf,
     plus_inf x zero_inf = x;
 
-  (* Multiplicative structure plus_inf*)
-  mult_inf_assoc : forall x y z : A_inf,
-    mult_inf x (mult_inf y z) = mult_inf (mult_inf x y) z;
-
-  mult_inf_one_left : forall x : A_inf,
-    mult_inf one_inf x = x;
-
-  mult_inf_one_right : forall x : A_inf,
-    mult_inf x one_inf = x;
-
-  mult_inf_zero_left : forall x : A_inf,
-    mult_inf zero_inf x = zero_inf;
-
-  mult_inf_zero_right : forall x : A_inf,
-    mult_inf x zero_inf = zero_inf;
-
-  (* Distributivity mult_inf*)
-  mult_inf_dist_left : forall x y z : A_inf,
-    mult_inf x (plus_inf y z) = plus_inf (mult_inf x y) (mult_inf x z);
-
-  mult_inf_dist_right : forall x y z : A_inf,
-    mult_inf (plus_inf x y) z = plus_inf (mult_inf x z) (mult_inf y z);
-
   (*mult_scal*)
   mult_scal_zero : forall a : A,
     mult_scal a zero_inf = zero_inf;
@@ -117,15 +92,21 @@ Class OmegaSemiRing
 
   (*omega*)
 
+  (* a ^ω = a ⋅ (a ^ω); *)
   omega_fixpoint : forall a : A,
       omega a = mult_scal a (omega a);
 
-  omega_sum : forall a b : A, (* (a+b)^w = (a*b)^w + (a*b)* a^w  les * sont tous des fois mais jsp si ca doit etre des kleene star *)
-      omega (plus a b) = plus_inf (omega (mult a b)) (mult_scal (mult a b) (omega a));
-        
+  (* (a + b) ^ω = (star a * b) ^ω + (star (star a * b)) ⋅ (a ^ω) *)
+  omega_sum : forall a b : A,
+      omega (plus a b) = plus_inf (omega (mult (star a) b)) (mult_scal (star (mult (star a) b)) (omega a));
+  
+ (* (a * b) ^ω = a ⋅ ((b * a) ^ω) (a * b) ^ω = a ⋅ ((b * a) ^ω) *)    
   omega_product : forall a b : A,
       omega (mult a b) = mult_scal a (omega (mult b a))
-}.
+}. 
+
+
+
 
 
 
