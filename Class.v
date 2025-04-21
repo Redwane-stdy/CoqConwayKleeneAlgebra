@@ -1,127 +1,168 @@
+Require Import Setoid.
+
+
+Generalizable Variables A B mul one add zero star A_inf add_inf zero_inf mul_scal omega.
+
+
 (* La définition suis exactement la definition présente dans la 
 page wikipedia semiring *)
 
-Class Mult_Monoid (A : Type) (dot_mult : A -> A -> A) (one : A) := {
-  mult_assoc : forall x y z : A, dot_mult x (dot_mult y z) = dot_mult (dot_mult x y) z;
-  one_left : forall x : A, dot_mult one x = x;
-  one_right : forall x : A, dot_mult x one = x
+(* Notation *)
+Class monoid_addition (A:Type) := monoid_add : A->A->A.
+Delimit Scope M_scope with M.
+Notation "x + y" := (monoid_add x y) (at level 50, left associativity): M_scope.
+Class monoid_multiplication (A:Type) := monoid_mul : A->A->A.
+Notation "x × y" := (monoid_mul x y) (at level 40, left associativity): M_scope.
+Open Scope M_scope.
+
+Class Plus_Monoid (A : Type) (dot_plus : monoid_addition A) (zero : A) := {
+  plus_comm : forall x y : A, x + y = y + x;
+  plus_assoc : forall x y z : A, x + (y + z) = (x + y) + z;
+  zero_left : forall x : A, zero + x = x;
+  zero_right : forall x : A, x + zero = x
 }.
 
-Class Plus_Monoid (A : Type) (dot_plus : A -> A -> A) (zero : A) := {
-  plus_comm : forall x y : A, dot_plus x y = dot_plus y x;
-  plus_assoc : forall x y z : A, dot_plus x (dot_plus y z) = dot_plus (dot_plus x y) z;
-  zero_left : forall x : A, dot_plus zero x = x;
-  zero_right : forall x : A, dot_plus x zero = x
+Print Plus_Monoid.
+
+Class Mult_Monoid (A : Type) (dot_mult : monoid_multiplication A) (one : A) := {
+  mult_assoc : forall x y z : A, x × (y × z) = (x × y) × z;
+  one_left : forall x : A, one × x = x;
+  one_right : forall x : A, x × one = x
 }.
 
 
-Class SemiRing (A : Type)
-               (mult : A -> A -> A) (one : A) 
-               (plus : A -> A -> A) (zero : A)
-               (multmonoid : Mult_Monoid A mult one) 
-               (plusmonoid : Plus_Monoid A plus zero) := {
-
-  left_distrib : forall x y z : A, mult x (plus y z) = plus (mult x y) (mult x z);
-  right_distrib : forall x y z : A, mult (plus x y) z = plus (mult x z) (mult y z);
+Class SemiRing (A: Type) `(Plus_Monoid A zero) `(Mult_Monoid A one) := {
+  left_distrib : forall x y z : A, x × (y + z) = (x × y) + (x × z);
+  right_distrib : forall x y z : A, (x  + y) × z = (x × z) + (y × z);
   
-  zero_mul : forall x : A, mult zero x = zero;
-  mul_zero : forall x : A, mult x zero = zero
+  zero_mul : forall x : A, zero × x = zero;
+  mul_zero : forall x : A, x × zero = zero
 }.
 
 (* Remarque, on devrait pouvoir utiliser la syntaxe : subclass '(class) pour recuperer
 tout les champs au lieu de les repasser en parametre a chaque fois,
 mais j'ai du mal avec la syntaxe donc je garde ca pour l'instant. *)
 
-Class StarSemiRing 
-  (A : Type) 
-  (mult : A -> A -> A) (one : A) 
-  (plus : A -> A -> A) (zero : A) 
-  (star : A -> A)
-  (multmonoid : Mult_Monoid A mult one)
-  (plusmonoid : Plus_Monoid A plus zero)
-  (semiring : SemiRing A mult one plus zero multmonoid plusmonoid) := {
+Class ConwaySemiRing `(SR:SemiRing A zero one ) (star : A -> A) := {
   
-  (* Star Unrolling *)
-  star_unroll : forall x : A, plus one (mult x (star x)) = star x;
+  (* Sum-star-equation (a + b)* = (a* b)* a* *)
+  sum_star : forall a b : A, star (a + b) = (star ((star a) × b)) × (star a);
   
-  (* Star Absorption *)
-  star_absorb : forall x : A, mult (star x) x = mult x (star x)
+  (* Product-star-equation (a b)* = 1 + a (b a)* b *)
+  prod_star : forall a b : A, star (a × b) = one + (a × (star (b × a) × b));
 }.
+
+
+Section Finite_stuff.
+  Context `{C:ConwaySemiRing A zero one star}.
+  Notation "x *" := (star x) (at level 30).
+  Notation "1" := one.
+  Notation "0" := zero.
+
+Print ConwaySemiRing.
+
+Lemma star_unfold : forall a, a* = 1 + (a × (a*)).
+Proof.
+  intros a.
+  rewrite <- (one_right a) at 1.
+  rewrite (prod_star a 1).
+  rewrite (one_left a).
+  rewrite (one_right (a *)).
+  reflexivity.
+Qed.
+
+Lemma star_parenthesis : forall a b: A, a × (b × a)* = (a × b)* × a.
+Proof.
+Admitted.
 
 
 
 Class OmegaSemiRing
-  (A : Type)
-  (mult : A -> A -> A) (one : A) 
-  (plus : A -> A -> A) (zero : A) 
+(*  (A : Type)
+  (mul : A -> A -> A) (one : A)
+  (add : A -> A -> A) (zero : A)
   (star : A -> A)
-  (multmonoid : Mult_Monoid A mult one)
-  (plusmonoid : Plus_Monoid A plus zero)
-  (semiring : SemiRing A mult one plus zero multmonoid plusmonoid)
-  (starsemiring : StarSemiRing A mult one plus zero star multmonoid plusmonoid semiring)
-  
-  (A_inf : Type)
-  (plus_inf : A_inf -> A_inf -> A_inf)
-  (zero_inf : A_inf)
+  (multmonoid : Mult_Monoid A mul one)
+  (plusmonoid : Plus_Monoid A add zero)
+  (semiring : SemiRing A mul one add zero multmonoid plusmonoid) *)
+  `(CSR : ConwaySemiRing A zero one star)
+  (*(A_inf : Type)
+  (add_inf : A_inf -> A_inf -> A_inf)
+  (zero_inf : A_inf)*)
+  `(PMI : Plus_Monoid A_inf zero_inf)
+
   (omega : A -> A_inf)
-  (mult_scal : A -> A_inf -> A_inf)
+  (mul_scal : A -> A_inf -> A_inf)
   := {
 
-  (* Additive structure plus_inf*)
-  plus_inf_assoc : forall x y z : A_inf,
-    plus_inf x (plus_inf y z) = plus_inf (plus_inf x y) z;
+  (* Additive structure add_inf*)
+  (*add_inf_assoc : forall x y z : A_inf,
+    add_inf x (add_inf y z) = add_inf (add_inf x y) z;
 
-  plus_inf_comm : forall x y : A_inf,
-    plus_inf x y = plus_inf y x;
+  add_inf_comm : forall x y : A_inf,
+    add_inf x y = add_inf y x;
 
-  plus_inf_zero_left : forall x : A_inf,
-    plus_inf zero_inf x = x;
+  add_inf_zero_left : forall x : A_inf,
+    add_inf zero_inf x = x;
 
-  plus_inf_zero_right : forall x : A_inf,
-    plus_inf x zero_inf = x;
+  add_inf_zero_right : forall x : A_inf,
+    add_inf x zero_inf = x;*)
 
-  (*mult_scal*)
-  mult_scal_zero : forall a : A,
-    mult_scal a zero_inf = zero_inf;
+  (*mul_scal*)
+  mul_scal_zero : forall a : A,
+    mul_scal a zero_inf = zero_inf;
 
-  mult_scal_dist : forall a : A, forall x y : A_inf,
-    mult_scal a (plus_inf x y) = plus_inf (mult_scal a x) (mult_scal a y);
+  mul_scal_dist : forall a : A, forall x y : A_inf,
+    mul_scal a (x + y) = (mul_scal a x) + (mul_scal a y);
 
-  mult_scal_assoc : forall a b : A, forall x : A_inf,
-    mult_scal a (mult_scal b x) = mult_scal (mult a b) x;
+  mul_scal_assoc : forall a b : A, forall x : A_inf,
+    mul_scal a (mul_scal b x) = mul_scal (a × b) x;
 
   (*omega*)
 
   (* a ^ω = a ⋅ (a ^ω); *)
-  omega_fixpoint : forall a : A,
-      omega a = mult_scal a (omega a);
+  (*omega_fixpoint : forall a : A,
+      omega a = mul_scal a (omega a);*)
 
-  (* (a + b) ^ω = (star a * b) ^ω + (star (star a * b)) ⋅ (a ^ω) *)
+  (* (a + b)^ω = (a* b)^ω + (a* b)* a^ω *)
   omega_sum : forall a b : A,
-      omega (plus a b) = plus_inf (omega (mult (star a) b)) (mult_scal (star (mult (star a) b)) (omega a));
+      omega (a + b) = (omega ((star a) × b)) + (mul_scal (star ((star a) × b)) (omega a));
   
- (* (a * b) ^ω = a ⋅ ((b * a) ^ω) (a * b) ^ω = a ⋅ ((b * a) ^ω) *)    
+ (* (a b)^ω = a (b a)^ω *)
   omega_product : forall a b : A,
-      omega (mult a b) = mult_scal a (omega (mult b a))
+      omega (a × b) = mul_scal a (omega (b × a))
 }. 
 
 
+Section Omega_stuff.
+  Context `{O:OmegaSemiRing B zero_inf omega mul_scal}.
+  Notation "x ⋅ y" := (mul_scal x y) (at level 52).
+  Notation "x ^ω" := (omega x) (at level 32).
+
+Print OmegaSemiRing.
+
+Lemma omega_fixpoint : forall a : A, a ^ω = a ⋅ (a ^ω).
+Proof.
+Admitted.
+
+Lemma test : forall a b : B, a + b = b + a.
+Proof.
+intros a b.
+  rewrite plus_comm.
+  reflexivity.
+Qed.
+
+Lemma test2: forall a b : A, a + b = b + a.
+Proof.
+  intros.
+  rewrite plus_comm.
+  reflexivity.
+Qed.
+
+End Omega_stuff.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+End Finite_stuff.
 
 
 
