@@ -13,6 +13,15 @@ Delimit Scope M_scope with M.
 Notation "x + y" := (monoid_add x y) (at level 50, left associativity): M_scope.
 Class monoid_multiplication (A:Type) := monoid_mul : A->A->A.
 Notation "x × y" := (monoid_mul x y) (at level 40, left associativity): M_scope.
+
+Class star_operation (A:Type) := star_op : A->A.
+Notation "x *" := (star_op x)  (at level 30): M_scope.
+
+Class scalar_mult (A:Type) (A_inf:Type) := mul_scal : A->A_inf->A_inf.
+Notation "x ⋅ y" := (mul_scal x y)  (at level 40, left associativity): M_scope.
+
+Class omega_power (A:Type) (A_inf:Type) := omega : A->A_inf.
+Notation "x ^ω" := (omega x) (at level 30): M_scope.
 Open Scope M_scope.
 
 Class Plus_Monoid (A : Type) (dot_plus : monoid_addition A) (zero : A) := {
@@ -43,19 +52,15 @@ Class SemiRing (A: Type) `(Plus_Monoid A zero) `(Mult_Monoid A one) := {
 tout les champs au lieu de les repasser en parametre a chaque fois,
 mais j'ai du mal avec la syntaxe donc je garde ca pour l'instant. *)
 
-Class ConwaySemiRing `(SR:SemiRing A zero one ) (star : A -> A) := {
+Class ConwaySemiRing `(SR:SemiRing A zero one ) (star : star_operation A) := {
   
-  (* Sum-star-equation (a + b)* = (a* b)* a* *)
-  sum_star : forall a b : A, star (a + b) = (star ((star a) × b)) × (star a);
-  
-  (* Product-star-equation (a b)* = 1 + a (b a)* b *)
-  prod_star : forall a b : A, star (a × b) = one + (a × (star (b × a) × b));
+  sum_star : forall a b : A, (a + b)* = (((a*) × b)*) × (a*);
+  prod_star : forall a b : A, (a × b)* = one + (a × (((b × a)*) × b))
 }.
 
 
 Section Finite_stuff.
-  Context `{C:ConwaySemiRing A zero one star}.
-  Notation "x *" := (star x) (at level 30).
+  Context `{C:ConwaySemiRing A zero one}.
   Notation "1" := one.
   Notation "0" := zero.
 
@@ -76,37 +81,14 @@ Proof.
 Admitted.
 
 
-
 Class OmegaSemiRing
-(*  (A : Type)
-  (mul : A -> A -> A) (one : A)
-  (add : A -> A -> A) (zero : A)
-  (star : A -> A)
-  (multmonoid : Mult_Monoid A mul one)
-  (plusmonoid : Plus_Monoid A add zero)
-  (semiring : SemiRing A mul one add zero multmonoid plusmonoid) *)
-  `(CSR : ConwaySemiRing A zero one star)
-  (*(A_inf : Type)
-  (add_inf : A_inf -> A_inf -> A_inf)
-  (zero_inf : A_inf)*)
+
+  `(CSR : ConwaySemiRing A zero one)
   `(PMI : Plus_Monoid A_inf zero_inf)
 
-  (omega : A -> A_inf)
-  (mul_scal : A -> A_inf -> A_inf)
+  (omega : omega_power A A_inf)
+  (mul_scal : scalar_mult A A_inf)
   := {
-
-  (* Additive structure add_inf*)
-  (*add_inf_assoc : forall x y z : A_inf,
-    add_inf x (add_inf y z) = add_inf (add_inf x y) z;
-
-  add_inf_comm : forall x y : A_inf,
-    add_inf x y = add_inf y x;
-
-  add_inf_zero_left : forall x : A_inf,
-    add_inf zero_inf x = x;
-
-  add_inf_zero_right : forall x : A_inf,
-    add_inf x zero_inf = x;*)
 
   (*mul_scal*)
   mul_scal_zero : forall a : A,
@@ -120,24 +102,16 @@ Class OmegaSemiRing
 
   (*omega*)
 
-  (* a ^ω = a ⋅ (a ^ω); *)
-  (*omega_fixpoint : forall a : A,
-      omega a = mul_scal a (omega a);*)
-
-  (* (a + b)^ω = (a* b)^ω + (a* b)* a^ω *)
   omega_sum : forall a b : A,
-      omega (a + b) = (omega ((star a) × b)) + (mul_scal (star ((star a) × b)) (omega a));
+     (a + b)^ω = (a* × b)^ω + (a* × b)* ⋅ a^ω;
   
- (* (a b)^ω = a (b a)^ω *)
   omega_product : forall a b : A,
-      omega (a × b) = mul_scal a (omega (b × a))
+      (a × b)^ω = a ⋅ (b × a)^ω 
 }. 
 
 
 Section Omega_stuff.
-  Context `{O:OmegaSemiRing B zero_inf omega mul_scal}.
-  Notation "x ⋅ y" := (mul_scal x y) (at level 52).
-  Notation "x ^ω" := (omega x) (at level 32).
+  Context `{O:OmegaSemiRing B zero_inf}.
 
 Print OmegaSemiRing.
 
