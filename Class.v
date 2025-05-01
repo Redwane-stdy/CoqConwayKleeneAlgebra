@@ -126,7 +126,13 @@ Print OmegaSemiRing.
 
 Lemma omega_fixpoint : forall a : A, a ^ω = a ⋅ (a ^ω).
 Proof.
-Admitted.
+  intros a.
+  (* On applique omega_product avec b := one (1) *)
+  rewrite <- (one_right a) at 1.  (* a = a × 1 *)
+  rewrite omega_product.
+  rewrite one_left.
+  reflexivity.
+Qed.
 
 Lemma test : forall a b : B, a + b = b + a.
 Proof.
