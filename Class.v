@@ -76,6 +76,15 @@ Proof.
   reflexivity.
 Qed.
 
+  Lemma example : forall a : A, 1 × a = a + 0.
+  Proof.
+    intro a.
+    rewrite one_left. (* 1 × a = a *)
+    rewrite zero_right.        (* a + 0 = a *)
+    reflexivity.
+  Qed.
+
+
 Lemma star_parenthesis : forall a b: A, a × (b × a)* = (a × b)* × a.
 Proof.
 Admitted.
