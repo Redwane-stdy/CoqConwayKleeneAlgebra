@@ -85,9 +85,24 @@ Qed.
   Qed.
 
 
+
 Lemma star_parenthesis : forall a b: A, a × (b × a)* = (a × b)* × a.
 Proof.
-Admitted.
+  intros a b.
+
+  rewrite -> prod_star.
+  rewrite mult_assoc.
+  rewrite left_distrib.
+  rewrite mult_assoc.
+  rewrite mult_assoc.
+  rewrite one_right at 1.
+  replace a with (1 × a) at 1 by apply one_left.
+  rewrite <- right_distrib.
+  rewrite <- star_unfold.
+  reflexivity.
+  
+Qed.
+
 
 
 Class OmegaSemiRing
@@ -127,8 +142,7 @@ Print OmegaSemiRing.
 Lemma omega_fixpoint : forall a : A, a ^ω = a ⋅ (a ^ω).
 Proof.
   intros a.
-  (* On applique omega_product avec b := one (1) *)
-  rewrite <- (one_right a) at 1.  (* a = a × 1 *)
+  rewrite <- (one_right a) at 1.
   rewrite omega_product.
   rewrite one_left.
   reflexivity.
