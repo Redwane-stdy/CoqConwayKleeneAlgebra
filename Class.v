@@ -175,6 +175,24 @@ Proof.
   reflexivity.
 Qed.
 
+Lemma omega_term1: forall a b : A, (a* × b × b* × a)* × a* ⋅ b^ω = (b* × a × a* × b)* ⋅ b^ω.
+Proof.
+  Admitted.
+
+Lemma omega_term2: forall a b : A, (a* × b × b* × a)* ⋅ a^ω = (a* × b)* ⋅ a^ω.
+Proof.
+  Admitted.
+
+Lemma omega_term3: forall a b : A, (a* × b × b* × a)^ω = (b* × a × a* × b)^ω.
+Proof.
+  Admitted.
+
+(* Probably not provable with the current axioms *)
+Lemma double_loop: forall a : A, (a × a)^ω = a^ω.
+Proof.
+  Admitted.
+
+
 End Omega_stuff.
 
 
