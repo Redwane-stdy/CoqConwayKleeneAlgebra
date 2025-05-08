@@ -114,15 +114,27 @@ Class OmegaSemiRing
   (mul_scal : scalar_mult A A_inf)
   := {
 
-  (*mul_scal*)
-  mul_scal_zero : forall a : A,
-    mul_scal a zero_inf = zero_inf;
 
-  mul_scal_dist : forall a : A, forall x y : A_inf,
-    mul_scal a (x + y) = (mul_scal a x) + (mul_scal a y);
+  (*mul_scal*)
+  zero_right_mul_scal : forall a : A,
+     a ⋅ zero_inf = zero_inf;
+
+  zero_left_mul_scal : forall x : A_inf,
+     zero ⋅ x = zero_inf;
+
+  left_distrib_mul_scal : forall a : A, forall x y : A_inf,
+     a ⋅ (x + y) = (a ⋅ x) + (a ⋅ y);
+
+  right_distrib_mul_scal : forall a b : A, forall x : A_inf,
+     (a + b) ⋅ x = (a ⋅ x) + (b ⋅ x);
 
   mul_scal_assoc : forall a b : A, forall x : A_inf,
-    mul_scal a (mul_scal b x) = mul_scal (a × b) x;
+     a ⋅ (b ⋅ x) = (a × b) ⋅ x;
+
+  
+  one_mul_scal : forall x : A_inf,
+     one ⋅ x = x;
+  
 
   (*omega*)
 
@@ -131,6 +143,7 @@ Class OmegaSemiRing
   
   omega_product : forall a b : A,
       (a × b)^ω = a ⋅ (b × a)^ω 
+
 }. 
 
 
