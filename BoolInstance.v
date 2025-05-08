@@ -40,7 +40,7 @@ Proof.
   destruct x, y, z; simpl; try reflexivity.
 Qed.
 
-Instance BoolSemiRing : SemiRing bool andb true orb false BoolMultMonoid BoolPlusMonoid.
+Instance BoolSemiRing : SemiRing bool BoolPlusMonoid BoolMultMonoid.
 Proof.
   split.
   - intros x y z. apply andb_orb_distribute_l.
@@ -49,11 +49,13 @@ Proof.
   - intros x. apply Bool.andb_false_r.
 Qed.
 
-Instance BoolStarSemiRing : StarSemiRing bool andb true orb false bool_star BoolMultMonoid BoolPlusMonoid BoolSemiRing.
+Instance BoolStarSemiRing : ConwaySemiRing BoolSemiRing bool_star.
 Proof.
   split.
-  - intros x. simpl. destruct x. reflexivity. reflexivity.  (* Proof of star_unroll *)
-  - intros x. simpl. destruct x. reflexivity. reflexivity.  (* Proof of star_absorb *)
+  - intros x. simpl. destruct x. destruct b. reflexivity. reflexivity.
+ destruct b. reflexivity. reflexivity.  (* Proof of star_unroll *)
+  - intros x. simpl. destruct x.  destruct b. reflexivity. reflexivity.
+ destruct b. reflexivity. reflexivity. (* Proof of star_absorb *)
 Qed.
 
 
