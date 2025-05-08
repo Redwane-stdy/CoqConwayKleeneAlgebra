@@ -9,6 +9,12 @@ Fixpoint bool_star (x : bool) : bool :=
   | true => true   
   end.
 
+Fixpoint bool_omega (x : bool) : bool :=
+  match x with
+  | false => false
+  | true => true
+  end.
+
 Instance BoolMultMonoid : Mult_Monoid bool andb true.
 Proof.
  split.
@@ -57,6 +63,18 @@ Proof.
   - intros x. simpl. destruct x.  destruct b. reflexivity. reflexivity.
  destruct b. reflexivity. reflexivity. (* Proof of star_absorb *)
 Qed.
+
+
+Instance BoolOmegaSemiRing : OmegaSemiRing BoolStarSemiRing BoolPlusMonoid bool_omega andb.
+Proof.
+  split.
+  - intros x. apply Bool.andb_false_r.
+  - intros x. apply Bool.andb_false_l.
+  - intros x y z. apply andb_orb_distribute_l.
+  - intros x y z. apply andb_orb_distribute_r.
+  - intros x y z. apply Bool.andb_assoc.
+  - intros x. apply Bool.andb_true_l.
+    
 
 
 
