@@ -74,6 +74,13 @@ Proof.
   - intros x y z. apply andb_orb_distribute_r.
   - intros x y z. apply Bool.andb_assoc.
   - intros x. apply Bool.andb_true_l.
+  - intros a b. destruct a. destruct b. reflexivity. reflexivity.
+    destruct b. reflexivity. reflexivity.
+  - intros a b. destruct a. destruct b. reflexivity. reflexivity.
+    destruct b. reflexivity. reflexivity.
+
+
+  
     
 
 
