@@ -78,6 +78,7 @@ Proof.
     destruct b. reflexivity. reflexivity.
   - intros a b. destruct a. destruct b. reflexivity. reflexivity.
     destruct b. reflexivity. reflexivity.
+Qed.
 
 
   
