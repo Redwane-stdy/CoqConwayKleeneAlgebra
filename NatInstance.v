@@ -23,6 +23,20 @@ Fixpoint mult_nat_union_inf (x y : nat_union_inf) : nat_union_inf :=
   | _, _ => Infini                          (* Si l'un des deux est Infini, le résultat est Infini *)
   end.
 
+Fixpoint natinf_star (x : nat_union_inf) : nat_union_inf :=
+  match x with
+  | Fini 0 => Fini 1
+  | _ => Infini
+  end.
+
+Fixpoint natinf_omega (x : nat_union_inf) : nat_union_inf :=
+  match x with
+  |Fini 0 => Fini 0
+  |Fini 1 => Fini 1
+  |_ => Infini
+  end.
+
+
 (* PLUS MONOID *)
   
 Lemma nat_zero_right : forall a : nat, plus a 0 = a.
@@ -299,14 +313,14 @@ Lemma zero_mult_left : forall n : nat, mult 0 n = 0.
     reflexivity.
 Qed.
 
-Lemma nat_inf_zero_mult_right : forall n : nat_union_inf,
+Lemma nat_inf_zero_mult_left : forall n : nat_union_inf,
 mult_nat_union_inf (Fini 0) n = Fini 0.
 Proof.
   destruct n. unfold mult_nat_union_inf. simpl. reflexivity.
   simpl. reflexivity.
 Qed.
 
-Lemma nat_inf_zero_mult_left : forall n : nat_union_inf,
+Lemma nat_inf_zero_mult_right : forall n : nat_union_inf,
 mult_nat_union_inf n (Fini 0) = Fini 0.
 Proof.
   destruct n. destruct n. unfold mult_nat_union_inf. reflexivity.
@@ -320,7 +334,51 @@ Proof.
    split.
     - intros n m p. apply nat_inf_mult_plus_distrib_l.
     - intros n m p. apply nat_inf_mult_plus_distrib_r.
-    -
+    - intros n. apply nat_inf_zero_mult_left.
+    - intros n. apply nat_inf_zero_mult_right.
+Qed.
+
+Lemma nat_inf_sum_star : forall a b : nat_union_inf,
+natinf_star (plus_nat_union_inf a b) = mult_nat_union_inf (natinf_star (mult_nat_union_inf (natinf_star a)  b)) (natinf_star a).
+Proof.
+  intros n m.
+  destruct n.
+  - destruct m.
+    + destruct n0.
+       * destruct n. simpl. reflexivity. simpl. reflexivity.
+       * destruct n. reflexivity. simpl. reflexivity.
+    + destruct n. reflexivity. reflexivity.
+  - destruct m.
+    + destruct n. reflexivity. reflexivity. 
+    + reflexivity.
+Qed.
+
+Lemma nat_inf_prod_star : forall a b : nat_union_inf,
+natinf_star (mult_nat_union_inf a b) = plus_nat_union_inf (Fini 1) (mult_nat_union_inf a (mult_nat_union_inf (natinf_star (mult_nat_union_inf b a )) b)).
+Proof.
+  intros n m.
+  destruct n.
+  - destruct m.
+    + destruct n0.
+       * destruct n. simpl. reflexivity.  simpl. rewrite zero_mult_right. 
+         change (mult_nat_union_inf (Fini 1) (Fini 0)) with (Fini 0). simpl. reflexivity.
+       * destruct n. simpl. rewrite zero_mult_right. reflexivity. simpl. reflexivity.
+    + destruct n. reflexivity. reflexivity.
+  - destruct m.
+    + destruct n. reflexivity. reflexivity. 
+    + reflexivity.
+Qed.
+
+
+Instance NatinfStarSemiRing : ConwaySemiRing NatinfSemiRing natinf_star.
+Proof.
+  split.
+  intros n m. apply nat_inf_sum_star.
+  intros n m. apply nat_inf_prod_star.
+Qed.
+
+Instance NatinfOmegaSemiRing : 
+
 
 
 
