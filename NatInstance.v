@@ -377,7 +377,88 @@ Proof.
   intros n m. apply nat_inf_prod_star.
 Qed.
 
-Instance NatinfOmegaSemiRing : 
+Lemma nat_inf_omega_sum : forall  a b : nat_union_inf,
+natinf_omega (plus_nat_union_inf a b) =
+plus_nat_union_inf (natinf_omega (mult_nat_union_inf (natinf_star a) b)) (mult_nat_union_inf (natinf_star (mult_nat_union_inf (natinf_star a) b)) (natinf_omega a)).
+Proof.
+  intros n m.
+  destruct n.
+  - destruct m.
+    + destruct n0.
+       * { destruct n.
+            - reflexivity.
+            - destruct n.
+                + simpl. reflexivity.
+                + simpl. reflexivity.
+          }
+       * { destruct n.
+            - destruct n0.
+                + reflexivity.
+                + reflexivity.
+            - destruct n.
+                + simpl. reflexivity.
+                + simpl. reflexivity.
+          }
+    + destruct n.
+        * reflexivity.
+        * reflexivity.
+  - destruct m.
+    + destruct n. reflexivity. reflexivity. 
+    + reflexivity.
+Qed.
+
+Lemma nat_inf_omega_product : forall  a b : nat_union_inf,
+natinf_omega (mult_nat_union_inf a b) =
+mult_nat_union_inf a (natinf_omega(mult_nat_union_inf b a)).
+Proof.
+  intros n m.
+  destruct n.
+  - destruct m.
+    + destruct n0.
+       * { destruct n.
+            - reflexivity.
+            - destruct n.
+                + simpl. reflexivity.
+                + simpl. rewrite zero_mult_right. reflexivity.
+          }
+       * { destruct n.
+            - destruct n0.
+                + reflexivity.
+                + simpl. rewrite zero_mult_right. reflexivity.
+            - destruct n.
+                + simpl. destruct n0.
+                      * rewrite nat_zero_right. rewrite nat_one_right. simpl. reflexivity.
+                      * simpl. reflexivity.
+                + destruct n0.  
+                      *  simpl. reflexivity.
+                      *  simpl. reflexivity.
+          }
+    + destruct n.
+        * reflexivity.
+        * reflexivity.
+  - destruct m.
+    + destruct n. reflexivity. reflexivity. 
+    + reflexivity.
+Qed.
+
+
+
+Instance NatinfOmegaSemiRing : OmegaSemiRing NatinfStarSemiRing NatinfPlusMonoid natinf_omega mult_nat_union_inf.
+Proof.
+  split.
+  intros n. apply nat_inf_zero_mult_right.
+  intros n. apply nat_inf_zero_mult_left.
+  intros n m p. apply nat_inf_mult_plus_distrib_l.
+  intros n m p. apply nat_inf_mult_plus_distrib_r.
+  intros n m p. apply nat_inf_mult_assoc.
+  intros n. apply nat_inf_one_left.
+  intros n m. apply nat_inf_omega_sum.
+  intros n m. apply nat_inf_omega_product.
+Qed.
+
+
+
+   
 
 
 
