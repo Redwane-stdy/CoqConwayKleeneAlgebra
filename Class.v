@@ -177,8 +177,8 @@ Qed.
 
 Lemma omega_term1: forall a b : A, (a* × b × b* × a)* × a* ⋅ b^ω = (b* × a × a* × b)* ⋅ b^ω.
 Proof.
+  intros a b.  
   Admitted.
-
 Lemma omega_term2: forall a b : A, (a* × b × b* × a)* ⋅ a^ω = (a* × b)* ⋅ a^ω.
 Proof.
   Admitted.
