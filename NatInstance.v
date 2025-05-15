@@ -7,7 +7,7 @@ Inductive nat_union_inf : Type :=
   | Infini : nat_union_inf.
 
 (* Addition des éléments de nat_union_inf *)
-Fixpoint plus_nat_union_inf (a b : nat_union_inf) : nat_union_inf :=
+Definition plus_nat_union_inf (a b : nat_union_inf) : nat_union_inf :=
   match a, b with
   | Fini n, Fini m => Fini (plus n m)          (* Addition des entiers naturels *)
   | _, _ => Infini                          (* Si l'un des deux est Infini *)
@@ -15,7 +15,7 @@ Fixpoint plus_nat_union_inf (a b : nat_union_inf) : nat_union_inf :=
 
 
 (* Multiplication des éléments de nat_union_inf *)
-Fixpoint mult_nat_union_inf (x y : nat_union_inf) : nat_union_inf :=
+Definition mult_nat_union_inf (x y : nat_union_inf) : nat_union_inf :=
   match x, y with
   | Fini n, Fini m => Fini (mult n  m)          (* Multiplication des entiers naturels *)
   | Fini 0, _ => Fini 0                     (* 0 * anything = 0 *)
@@ -23,13 +23,13 @@ Fixpoint mult_nat_union_inf (x y : nat_union_inf) : nat_union_inf :=
   | _, _ => Infini                          (* Si l'un des deux est Infini, le résultat est Infini *)
   end.
 
-Fixpoint natinf_star (x : nat_union_inf) : nat_union_inf :=
+Definition natinf_star (x : nat_union_inf) : nat_union_inf :=
   match x with
   | Fini 0 => Fini 1
   | _ => Infini
   end.
 
-Fixpoint natinf_omega (x : nat_union_inf) : nat_union_inf :=
+Definition natinf_omega (x : nat_union_inf) : nat_union_inf :=
   match x with
   |Fini 0 => Fini 0
   |Fini 1 => Fini 1
@@ -190,45 +190,41 @@ Proof.
   simpl. reflexivity.
 Qed.
 
+Lemma nat_inf_mult_fin : forall x y : nat, mult_nat_union_inf (Fini x) (Fini y) = Fini (mult x y).
+Proof.
+  intros.
+  simpl.
+  destruct x; auto.
+Qed.
+
+Print mult_n_O.
+
+Ltac nat_union_inf_rw :=
+  rewrite nat_inf_mult_fin ||
+  rewrite <- mult_n_O ||
+  rewrite nat_mult_assoc ||
+  simpl.
+
+Ltac nat_union_simpl :=
+  repeat nat_union_inf_rw.
+
 Lemma nat_inf_mult_assoc : forall x y z : nat_union_inf,
 mult_nat_union_inf x (mult_nat_union_inf y z) = mult_nat_union_inf (mult_nat_union_inf x y) z.
 Proof.
   intros n m p.
-  induction n. induction m. induction p.
-  induction n. induction n0. induction n1.
-  - simpl. reflexivity.
-  - simpl. reflexivity.
-  - simpl. reflexivity.
-  - induction n0. induction n1. 
-    + cbn. rewrite zero_mult_right. reflexivity.
-    + cbn. rewrite zero_mult_right. reflexivity.
-    + change (mult_nat_union_inf (Fini (S n)) (Fini (S n0)))
-      with (Fini (mult (S n) (S n0))). simpl.
-      rewrite mult_plus_distr_r. rewrite nat_plus_assoc.
-      rewrite <- plusone. rewrite <- plusone. rewrite plusone.
-      rewrite nat_mult_assoc. reflexivity.
-  - destruct n0. destruct n.
-    + simpl. reflexivity. 
-    + change (mult_nat_union_inf (Fini (S n)) (Fini 0)) with (Fini (mult (S n) 0)).
-    rewrite zero_mult_right. simpl. rewrite zero_mult_right. reflexivity.
-    + destruct n.  simpl. reflexivity.
-      reflexivity.
-  - destruct n. induction p. destruct n. reflexivity.
-    simpl. reflexivity.
-    simpl. reflexivity.
-    induction p. destruct n0. simpl. rewrite zero_mult_right. reflexivity.
-    simpl. reflexivity.
-    simpl. reflexivity.
-  - destruct m. destruct n. induction p. destruct n. reflexivity.
-    simpl. reflexivity.
-    simpl. reflexivity.
-    induction p. destruct n0. simpl. rewrite zero_mult_right. reflexivity.
-    simpl. reflexivity.
-    simpl. reflexivity.
-    induction p. destruct n. simpl. reflexivity.
-    simpl. reflexivity.
-    simpl. reflexivity.
-Qed.    
+  destruct n as [n|]; destruct m as [m|]; try destruct p as [p|];
+  try destruct n; try destruct m; try destruct p;
+  nat_union_simpl; auto.
+(* I leave this for you to see. This was my intermediate step without the "try destruct _".
+  *Feel free to remove*
+  - nat_union_simpl; auto.
+  - destruct n, n0; nat_union_simpl; auto.
+  - destruct n; nat_union_simpl; auto.
+  - destruct n, n0; nat_union_simpl; auto.
+  - destruct n; nat_union_simpl; auto.
+  - destruct n; nat_union_simpl; auto.
+  - nat_union_simpl; auto. *)
+Qed.
 
 
 Instance NatinfMultMonoid : Mult_Monoid nat_union_inf mult_nat_union_inf (Fini 1).
