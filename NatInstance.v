@@ -1,4 +1,5 @@
 Require Import Class.
+Require Import Coq.Arith.PeanoNat.
 
 (* DEFINITIONS *)
 
@@ -162,21 +163,6 @@ induction n.
   - reflexivity.
 Qed. 
 
-Lemma mult_plus_distr_r : forall n m p : nat,
-  mult (plus n  m)  p = plus (mult n  p) (mult m  p).
-Proof. intros a b c.
-  induction a as [| a' IHa'].
-  - simpl. reflexivity.
-  - simpl. rewrite IHa'. rewrite nat_plus_assoc. reflexivity.
-Qed.
-
-Lemma nat_mult_assoc : forall x y z : nat, mult x (mult y z) = mult (mult x y) z.
-Proof. intros n m p.
-  induction n as [|n' IHn']. 
-  - reflexivity.
-  - cbn. rewrite IHn'. rewrite mult_plus_distr_r. reflexivity.
-Qed.
-
 Lemma zero_mult_right : forall n : nat, mult n 0 = 0.
   Proof.
     induction n as [|n' IHn'].
@@ -189,6 +175,27 @@ Proof.
   intros n m.  
   simpl. reflexivity.
 Qed.
+
+
+
+Lemma mult_plus_distr_r : forall n m p : nat,
+  mult (plus n  m)  p = plus (mult n  p) (mult m  p).
+Proof. intros a b c.
+  induction a as [| a' IHa'].
+  - simpl. reflexivity.
+  - simpl. rewrite IHa'. rewrite nat_plus_assoc. reflexivity.
+Qed.
+
+
+Lemma nat_mult_assoc : forall x y z : nat, mult x (mult y z) = mult (mult x y) z.
+Proof. intros n m p.
+  induction n as [|n' IHn']. 
+  - reflexivity.
+  - cbn. rewrite IHn'. rewrite mult_plus_distr_r. reflexivity.
+Qed.
+
+
+
 
 Lemma nat_inf_mult_fin : forall x y : nat, mult_nat_union_inf (Fini x) (Fini y) = Fini (mult x y).
 Proof.
@@ -235,30 +242,33 @@ Proof.
   apply nat_inf_one_right.
 Qed.
 
+Lemma nat_inf_plus_fin : forall x y : nat, plus_nat_union_inf (Fini x) (Fini y) = Fini (plus x y).
+Proof.
+  intros.
+  simpl.
+  destruct x; auto.
+Qed.
 
+Ltac nat_union_inf_plus_mult_rw :=
+  rewrite nat_inf_mult_fin ||
+  rewrite <- mult_n_O ||
+  rewrite mult_plus_distr_r ||
+  rewrite Nat.mul_add_distr_l ||
+  rewrite nat_inf_plus_fin ||
+  simpl.
+
+Ltac nat_union_simpl2 :=
+  repeat nat_union_inf_plus_mult_rw.
 
 
 Lemma nat_inf_mult_plus_distrib_r : forall n m p : nat_union_inf,
 mult_nat_union_inf (plus_nat_union_inf n m) p =
 plus_nat_union_inf (mult_nat_union_inf n p) (mult_nat_union_inf m p).
 Proof.
-  induction n. induction m. induction p.
-  - change (plus_nat_union_inf (Fini n) (Fini n0)) with (Fini (plus n n0)).
-    destruct n1. destruct n. destruct n0. reflexivity.
-    reflexivity. destruct n0. rewrite nat_inf_zero_right. rewrite nat_zero_right. reflexivity.
-    simpl. rewrite zero_mult_right. destruct n. destruct n0. reflexivity. simpl. rewrite zero_mult_right. reflexivity.
-    simpl. rewrite zero_mult_right. simpl. rewrite zero_mult_right. reflexivity.
-    destruct n. destruct n0. reflexivity. reflexivity. destruct n0. simpl. rewrite nat_zero_right. rewrite nat_zero_right. reflexivity.
-    simpl. rewrite mult_plus_distr_r. rewrite nat_plus_assoc. rewrite plusone. simpl. reflexivity.
-  - destruct n. destruct n0. reflexivity. reflexivity.
-    destruct n0. reflexivity. reflexivity.
-  - induction p. destruct n. destruct n0. reflexivity. reflexivity.
-    destruct n0. simpl. rewrite nat_zero_right. rewrite zero_mult_right. reflexivity.
-    reflexivity. destruct n. reflexivity. reflexivity.
-  - induction m. induction p. destruct n. destruct n0.
-    reflexivity. reflexivity. destruct n0. simpl. rewrite zero_mult_right. reflexivity.
-    reflexivity. destruct n. reflexivity. reflexivity.
-    induction p. destruct n. reflexivity. reflexivity. reflexivity.
+  intros n m p.
+  destruct n as [n|]; destruct m as [m|]; try destruct p as [p|];
+  try destruct n; try destruct m; try destruct p;
+  nat_union_simpl2; auto.
 Qed.
 
 Lemma mult_plus_distr_l : forall n m p : nat,
@@ -284,25 +294,12 @@ Lemma nat_inf_mult_plus_distrib_l : forall n m p : nat_union_inf,
 mult_nat_union_inf p (plus_nat_union_inf n m) =
 plus_nat_union_inf (mult_nat_union_inf p n) (mult_nat_union_inf p m).
 Proof.
-  induction n. induction m. induction p.
-  - change (plus_nat_union_inf (Fini n) (Fini n0)) with (Fini (plus n n0)).
-    destruct n1. destruct n. destruct n0. reflexivity.
-    reflexivity. destruct n0. rewrite nat_inf_zero_right. rewrite nat_zero_right. reflexivity.
-    simpl. reflexivity. destruct n. destruct n0. rewrite nat_zero_right. simpl. rewrite zero_mult_right. reflexivity. simpl. rewrite zero_mult_right. reflexivity.
-    simpl. rewrite <- plusone. rewrite  plus_n_Sm. rewrite plus_n_Sm. rewrite mult_plus_distr_l. rewrite <- plus_n_Sm. simpl. rewrite <- nat_plus_assoc.
-    rewrite (nat_plus_comm n0 (mult n1 n0)). rewrite (nat_plus_comm n0 (plus (mult n1 n) (mult n1 (S n0)))).  rewrite nat_plus_assoc.
-    rewrite nat_plus_assoc. rewrite nat_plus_assoc. f_equal. f_equal. rewrite mult_succ_r. rewrite mult_succ_r.
-    rewrite (nat_plus_comm (mult n1 n0) n1). rewrite nat_plus_assoc. rewrite nat_plus_assoc. reflexivity.
-  - destruct n. destruct n0. reflexivity. reflexivity.
-    destruct n0. reflexivity. reflexivity.
-  - induction p. destruct n. destruct n0. reflexivity. reflexivity.
-    destruct n0. simpl. reflexivity.
-    reflexivity. destruct n. reflexivity. reflexivity.
-  - induction m. induction p. destruct n. destruct n0.
-    reflexivity. reflexivity. destruct n0. simpl. reflexivity.
-    reflexivity. destruct n. reflexivity. reflexivity.
-    induction p. destruct n. reflexivity. reflexivity. reflexivity.
+intros n m p.
+  destruct n as [n|]; destruct m as [m|]; try destruct p as [p|];
+  try destruct n; try destruct m; try destruct p;
+  nat_union_simpl2; auto.
 Qed.
+  
 
 Lemma zero_mult_left : forall n : nat, mult 0 n = 0.
   Proof.
@@ -334,37 +331,37 @@ Proof.
     - intros n. apply nat_inf_zero_mult_right.
 Qed.
 
+Ltac nat_union_inf_star_rw :=
+  rewrite nat_inf_mult_fin ||
+  rewrite <- mult_n_O ||
+  rewrite mult_plus_distr_r ||
+  rewrite Nat.mul_add_distr_l ||
+  rewrite nat_inf_plus_fin ||
+  rewrite nat_zero_right ||
+  simpl.
+
+Ltac nat_union_simpl4 :=
+  repeat nat_union_inf_star_rw.
+
+
+
 Lemma nat_inf_sum_star : forall a b : nat_union_inf,
 natinf_star (plus_nat_union_inf a b) = mult_nat_union_inf (natinf_star (mult_nat_union_inf (natinf_star a)  b)) (natinf_star a).
 Proof.
   intros n m.
-  destruct n.
-  - destruct m.
-    + destruct n0.
-       * destruct n. simpl. reflexivity. simpl. reflexivity.
-       * destruct n. reflexivity. simpl. reflexivity.
-    + destruct n. reflexivity. reflexivity.
-  - destruct m.
-    + destruct n. reflexivity. reflexivity. 
-    + reflexivity.
+  destruct n as [n|]; destruct m as [m|];
+  try destruct n; try destruct m;
+  nat_union_simpl4; auto.
 Qed.
 
 Lemma nat_inf_prod_star : forall a b : nat_union_inf,
 natinf_star (mult_nat_union_inf a b) = plus_nat_union_inf (Fini 1) (mult_nat_union_inf a (mult_nat_union_inf (natinf_star (mult_nat_union_inf b a )) b)).
 Proof.
   intros n m.
-  destruct n.
-  - destruct m.
-    + destruct n0.
-       * destruct n. simpl. reflexivity.  simpl. rewrite zero_mult_right. 
-         change (mult_nat_union_inf (Fini 1) (Fini 0)) with (Fini 0). simpl. reflexivity.
-       * destruct n. simpl. rewrite zero_mult_right. reflexivity. simpl. reflexivity.
-    + destruct n. reflexivity. reflexivity.
-  - destruct m.
-    + destruct n. reflexivity. reflexivity. 
-    + reflexivity.
+  destruct n as [n|]; destruct m as [m|];
+  try destruct n; try destruct m;
+  nat_union_simpl4; auto.
 Qed.
-
 
 Instance NatinfStarSemiRing : ConwaySemiRing NatinfSemiRing natinf_star.
 Proof.
@@ -373,68 +370,40 @@ Proof.
   intros n m. apply nat_inf_prod_star.
 Qed.
 
+Ltac nat_union_inf_omega_rw :=
+  rewrite nat_inf_mult_fin ||
+  rewrite <- mult_n_O ||
+  rewrite mult_plus_distr_r ||
+  rewrite Nat.mul_add_distr_l ||
+  rewrite nat_inf_plus_fin ||
+  rewrite nat_zero_right ||
+  simpl.
+
+Ltac nat_union_simpl3 :=
+  repeat nat_union_inf_omega_rw.
+
+
 Lemma nat_inf_omega_sum : forall  a b : nat_union_inf,
 natinf_omega (plus_nat_union_inf a b) =
 plus_nat_union_inf (natinf_omega (mult_nat_union_inf (natinf_star a) b)) (mult_nat_union_inf (natinf_star (mult_nat_union_inf (natinf_star a) b)) (natinf_omega a)).
 Proof.
   intros n m.
-  destruct n.
-  - destruct m.
-    + destruct n0.
-       * { destruct n.
-            - reflexivity.
-            - destruct n.
-                + simpl. reflexivity.
-                + simpl. reflexivity.
-          }
-       * { destruct n.
-            - destruct n0.
-                + reflexivity.
-                + reflexivity.
-            - destruct n.
-                + simpl. reflexivity.
-                + simpl. reflexivity.
-          }
-    + destruct n.
-        * reflexivity.
-        * reflexivity.
-  - destruct m.
-    + destruct n. reflexivity. reflexivity. 
-    + reflexivity.
+  destruct n as [n|]; destruct m as [m|];
+  try destruct n; try destruct m;
+  try destruct n; try destruct m; 
+  nat_union_simpl3; auto.
 Qed.
+
 
 Lemma nat_inf_omega_product : forall  a b : nat_union_inf,
 natinf_omega (mult_nat_union_inf a b) =
 mult_nat_union_inf a (natinf_omega(mult_nat_union_inf b a)).
 Proof.
   intros n m.
-  destruct n.
-  - destruct m.
-    + destruct n0.
-       * { destruct n.
-            - reflexivity.
-            - destruct n.
-                + simpl. reflexivity.
-                + simpl. rewrite zero_mult_right. reflexivity.
-          }
-       * { destruct n.
-            - destruct n0.
-                + reflexivity.
-                + simpl. rewrite zero_mult_right. reflexivity.
-            - destruct n.
-                + simpl. destruct n0.
-                      * rewrite nat_zero_right. rewrite nat_one_right. simpl. reflexivity.
-                      * simpl. reflexivity.
-                + destruct n0.  
-                      *  simpl. reflexivity.
-                      *  simpl. reflexivity.
-          }
-    + destruct n.
-        * reflexivity.
-        * reflexivity.
-  - destruct m.
-    + destruct n. reflexivity. reflexivity. 
-    + reflexivity.
+  destruct n as [n|]; destruct m as [m|];
+  try destruct n; try destruct m;
+  try destruct n; try destruct m; 
+  nat_union_simpl3; auto.
 Qed.
 
 
