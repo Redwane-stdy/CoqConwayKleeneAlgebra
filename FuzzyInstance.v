@@ -206,9 +206,19 @@ Proof.
 try destruct a; auto.
 Qed.
 
-Lemma _fuzzy_omega_sum : forall a b : fuzzy_bool,
+Lemma fuzzy_omega_sum : forall a b : fuzzy_bool,
 fuzzy_omega (or_fuzzy a b) =
-or_fuzzy (fuzzy_omega (and_fuzzy (changing_star a) b)) (and_fuzzy (changing_star (and_fuzzy (changing_star a) b)) (fuzzy_omega a)).
+orb (fuzzy_omega (and_fuzzy (changing_star a) b)) (and_scal (changing_star (and_fuzzy (changing_star a) b)) (fuzzy_omega a)).
+Proof.
+try destruct a; try destruct b; auto.
+Qed.
+
+Lemma fuzzy_omega_prod : forall a b : fuzzy_bool,
+fuzzy_omega (and_fuzzy a b) =
+and_scal a (fuzzy_omega(and_fuzzy b a)).
+Proof.
+try destruct a; try destruct b; auto.
+Qed.
 
 Instance FuzzyBoolOmegaSemiRing : OmegaSemiRing FuzzyBoolStarSemiRing BoolPlusMonoid fuzzy_omega and_scal.
 Proof.
@@ -219,7 +229,9 @@ Proof.
   - apply scal_distrib_right.
   - apply scal_assoc.
   - apply one_scal.
-  -
+  - apply fuzzy_omega_sum.
+  - apply fuzzy_omega_prod.
+Qed.
   
 
 
