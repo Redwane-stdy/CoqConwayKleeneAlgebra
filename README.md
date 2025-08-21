@@ -6,27 +6,6 @@ Ce projet Coq a pour objectif de formaliser différentes structures algébriques
 - la **théorie des automates**,
 - la **vérification de programmes** (invariants de boucles, propriétés infinies).
 
-# Contenu des fichiers
-- Class.v
-Définitions principales des classes. 
-Sert de base abstraite pour le reste du projet.
-
-- BoolInstance.v
-Instanciation concrète des structures algébriques pour le type booléen (bool). 
-Contient les preuves que bool avec andb et orb forme un semi-anneau.
-
-- lemme.v
-Contient des lemmes et preuves génériques sur les structures définies dans Class.v. Permet de démontrer des propriétés valables pour tout semi-anneau ou semi-anneau de Conway.
-
-- SemiModule.v
-Définitions et exemples autour des semi-modules (modules sur un semi-anneau), si applicable.
-
-- RegLangInstance.v
-Exemples d'instances pour des langages réguliers ou autres structures spécifiques.
-
-- Brouillon.v
-Fichier de brouillon pour essais, définitions temporaires ou tests.
-
 # Travaux réalisés
 
 -   Définition complète des structures algébriques de base dans Class.v :
