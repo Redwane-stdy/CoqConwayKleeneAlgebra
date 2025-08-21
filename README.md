@@ -42,24 +42,17 @@ Fichier de brouillon pour essais, définitions temporaires ou tests.
 -   Notations définies pour les opérations : x + y, x × y, x*, x ⋅ y, x ^ω, regroupées dans un scope M_scope pour plus de lisibilité.
 -   Base formelle solide pour les prochaines extensions :
 -   Le fichier Class.v sert de fondation abstraite sur laquelle reposent toutes les instances concrètes.
+-   Instances et tests
 
-
-# Prochaines étapes
-0. Ajouter les axiomes manquant pour le SemiModule.
-
-1. Implémenter l'instance ℕ∪{inf}.
-
-2. Preuves des lemmes ajoutés.
-
-3. Vérifier a^ω = (aa)^ω.
-
-4. Recherche sur des instances utile pour les automates comme les matrices. 
 
 
 # Auteurs
-Groupe 29 : Alexandre SIRET et Redwane AIT BRAHIM
+Alexandre SIRET et Redwane AIT BRAHIM
 
 # Compiler le projet
+
+Install first COQIDE.
+
 to make the project after cloning run :
 
 make
