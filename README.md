@@ -1,4 +1,4 @@
-# Projet_COQ
+# CoqConway&KleeneAlgebra
 
 Ce projet Coq a pour objectif de formaliser différentes structures algébriques fondamentales en informatique théorique, notamment les **semi-anneaux**, les **algèbres de Conway** et leurs extensions **oméga**. Ces structures sont utilisées dans des domaines tels que :
 
