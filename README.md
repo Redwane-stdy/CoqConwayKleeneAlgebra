@@ -1,7 +1,4 @@
 <div align="center">
-
-<img src="https://coq.inria.fr/files/barron_logo.png" alt="Coq Logo" width="120"/>
-
 # Conway & Kleene Algebras — Coq Formalization
 
 Formal machine-checked specification of the algebraic hierarchy underlying
